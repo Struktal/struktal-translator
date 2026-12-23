@@ -4,8 +4,51 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "790ff2ab576b3b20f653fad173af6b0f",
-    "packages": [],
+    "content-hash": "c7eab725a15f975e6742dca4592451a9",
+    "packages": [
+        {
+            "name": "struktal/struktal-jsonc-parser",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Struktal/struktal-jsonc-parser.git",
+                "reference": "e34337599579ce163e411d3e4d62802aeda8f3a7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Struktal/struktal-jsonc-parser/zipball/e34337599579ce163e411d3e4d62802aeda8f3a7",
+                "reference": "e34337599579ce163e411d3e4d62802aeda8f3a7",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3.0"
+            },
+            "require-dev": {
+                "pestphp/pest": "^5.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "struktal\\JSONCParser\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "PHP library to parse JSONC into JSON",
+            "keywords": [
+                "json",
+                "jsonc",
+                "parser"
+            ],
+            "support": {
+                "issues": "https://github.com/Struktal/struktal-jsonc-parser/issues",
+                "source": "https://github.com/Struktal/struktal-jsonc-parser/tree/1.0.0"
+            },
+            "time": "2026-12-23T19:34:19+00:00"
+        }
+    ],
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
@@ -13,9 +56,9 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.2.0",
+        "php": ">=8.3.0",
         "ext-apcu": "*"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.3.0"
 }

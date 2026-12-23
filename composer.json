@@ -12,7 +12,8 @@
         }
     },
     "require": {
-        "php": ">=8.2.0",
+        "php": ">=8.3.0",
+        "struktal/struktal-jsonc-parser": "^1.0.0",c
         "ext-apcu": "*"
     }
 }
