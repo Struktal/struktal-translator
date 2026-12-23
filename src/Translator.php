@@ -8,6 +8,8 @@ class Translator {
     private static string $locale = "en_US";
     /** @var resource|null $translationFile */
     private static $translationFile = null;
+    private static int $translationFileSize = 0;
+    private static bool $isJSONC = false;
 
     public static function setTranslationsDirectory(string $path): void {
         self::$translationsDirectory = rtrim($path, "/");
@@ -28,19 +30,44 @@ class Translator {
             fclose(self::$translationFile);
         }
 
-        try {
-            self::$translationFile = fopen(self::$translationsDirectory . "/" . self::$locale . "/" . self::$domain . ".json", "r");
-        } catch(\Exception $e) {
-            self::$translationFile = null;
-            throw new \RuntimeException("Could not open translation file: " . self::$translationsDirectory . "/" . self::$locale . "/" . self::$domain . ".json", 0, $e);
+        $translationFilePathBase = self::$translationsDirectory . "/" . self::$locale . "/" . self::$domain;
+        $translationFilePathCandidates = [
+            $translationFilePathBase . ".json",
+            $translationFilePathBase . ".jsonc"
+        ];
+
+        foreach($translationFilePathCandidates as $translationFilePathCandidate) {
+            if(!is_file($translationFilePathCandidate)) {
+                continue;
+            }
+
+            try {
+                self::$translationFile = fopen($translationFilePathCandidate, "r");
+                if(self::$translationFile === false) {
+                    throw new \RuntimeException("Unable to open file: " . $translationFilePathCandidate);
+                }
+
+                self::$translationFileSize = filesize($translationFilePathCandidate);
+                self::$isJSONC = str_ends_with($translationFilePathCandidate, "jsonc");
+
+                return;
+            } catch(\Exception $e) {
+                self::$translationFile = null;
+                throw new \RuntimeException("Unable to open file: " . $translationFilePathCandidate, 0, $e);
+            }
         }
+
+        throw new \RuntimeException("Unable to open file: " . $translationFilePathBase . ".(json,jsonc)");
     }
 
     public function translate(string $message, array $variables = []): string {
         if(!apcu_exists(self::$locale . "-" . self::$domain)) {
             // Read translations from file
             if(self::$translationFile && is_resource(self::$translationFile)) {
-                $translations = fread(self::$translationFile, filesize(self::$translationsDirectory . "/" . self::$locale . "/" . self::$domain . ".json"));
+                $translations = fread(self::$translationFile, self::$translationFileSize);
+                if(self::$isJSONC) {
+                    $translations = (new \struktal\JSONCParser\JSONCParser())->parse($translations);
+                }
                 $translations = json_decode($translations, true);
 
                 // Store translations in cache

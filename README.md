@@ -34,7 +34,7 @@ Then, the subdirectories contain the translation files—one for each message do
     └── 📄 emails.json
 ```
 
-A translation file is a JSON file that contains key-value pairs for the translations.
+A translation file is a JSON or JSONC file that contains key-value pairs for the translations.
 For example, the `messages.json` file for the `en_US` locale might look like this:
 
 ```json
